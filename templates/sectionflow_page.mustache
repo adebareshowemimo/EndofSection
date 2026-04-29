@@ -1,0 +1,164 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_endofsection/sectionflow_page
+
+    Section Flow celebration page.
+
+    Example context (json):
+    {
+        "title": "Congratulations!",
+        "message": "<p>You completed Section 3.</p>",
+        "buttontext": "Continue to Next Section",
+        "continueurl": "#",
+        "courseurl": "#",
+        "sectiontitle": "Section 3: Business Planning",
+        "sectionnumber": 3,
+        "sectionscompleted": 3,
+        "totalsections": 5,
+        "sectionsremaining": 2,
+        "courseprogress": 60,
+        "completedactivities": 12,
+        "totalactivities": 20,
+        "showprogress": true,
+        "showcompleteditems": true,
+        "showcelebratory": true,
+        "hasnextsection": true,
+        "iscoursefinished": false,
+        "nextsectiontitle": "Section 4: Customer Service",
+        "items": [
+            {"name": "Watch lesson video", "type": "Video", "completed": true, "status": "Completed successfully"}
+        ],
+        "hasitems": true
+    }
+}}
+<div class="eos-sectionflow-shell" data-region="eos-sectionflow">
+    <div class="container">
+        <div class="eos-sectionflow-card">
+            <div class="row g-0">
+                <div class="col-lg-8">
+                    <section class="eos-sectionflow-main">
+                        <div class="d-flex flex-column flex-md-row align-items-start gap-4 mb-4">
+                            <div class="eos-success-badge {{^sectioncomplete}}eos-success-badge--incomplete{{/sectioncomplete}}" style="{{badgestyle}}" aria-hidden="true">
+                                {{#sectioncomplete}}<i class="fa fa-check"></i>{{/sectioncomplete}}
+                                {{^sectioncomplete}}<i class="fa fa-hourglass-half"></i>{{/sectioncomplete}}
+                            </div>
+                            <div>
+                                {{#sectioncomplete}}
+                                    <div class="eos-eyebrow mb-2">{{#str}}sectioncomplete, mod_endofsection{{/str}}</div>
+                                {{/sectioncomplete}}
+                                <h1 class="eos-hero-title mb-3">{{title}}</h1>
+                                <div class="eos-hero-copy mb-0">{{{message}}}</div>
+                            </div>
+                        </div>
+
+                        {{#showprogress}}
+                            <div class="eos-section-progress my-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div class="fw-bold">{{#str}}sectionprogress, mod_endofsection{{/str}}</div>
+                                    <div class="eos-progress-percent fw-bold">{{sectionprogress}}%</div>
+                                </div>
+                                <div class="eos-progress" role="progressbar" aria-label="{{#str}}sectionprogress, mod_endofsection{{/str}}" aria-valuenow="{{sectionprogress}}" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="eos-progress-bar" style="width: {{sectionprogress}}%;" data-target-width="{{sectionprogress}}"></div>
+                                </div>
+                                <div class="text-secondary small mt-2">
+                                    {{completedactivities}}/{{totalactivities}} {{#str}}requiredactivitiescomplete, mod_endofsection{{/str}}
+                                </div>
+                            </div>
+                        {{/showprogress}}
+
+                        {{#showcompleteditems}}
+                            <div class="eos-completed-panel mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h2 class="h5 fw-bold mb-0">{{#str}}whatyoucompleted, mod_endofsection{{/str}}</h2>
+                                    {{#sectioncomplete}}
+                                        <span class="badge rounded-pill eos-alldone-badge">{{#str}}alldone, mod_endofsection{{/str}}</span>
+                                    {{/sectioncomplete}}
+                                </div>
+                                {{#groups}}
+                                    <div class="eos-completed-group {{#issubsection}}eos-completed-group--subsection{{/issubsection}}">
+                                        {{#issubsection}}
+                                            <div class="eos-completed-group__header">
+                                                <i class="fa fa-folder-open me-2" aria-hidden="true"></i>
+                                                <span>{{name}}</span>
+                                            </div>
+                                        {{/issubsection}}
+                                        {{#items}}
+                                            <div class="eos-completed-item
+                                                {{#optional}}eos-completed-item--optional{{/optional}}
+                                                {{#locked}}eos-completed-item--locked{{/locked}}
+                                                {{^completed}}{{^optional}}eos-completed-item--pending{{/optional}}{{/completed}}">
+                                                <span class="eos-check-dot" aria-hidden="true">
+                                                    {{#completed}}<i class="fa fa-check"></i>{{/completed}}
+                                                    {{#locked}}<i class="fa fa-lock"></i>{{/locked}}
+                                                    {{#optional}}{{^locked}}<i class="fa fa-minus"></i>{{/locked}}{{/optional}}
+                                                    {{^completed}}{{^optional}}{{^locked}}<i class="fa fa-circle-o"></i>{{/locked}}{{/optional}}{{/completed}}
+                                                </span>
+                                                <div>
+                                                    <div class="fw-bold">{{name}}</div>
+                                                    <div class="text-secondary small">{{status}}</div>
+                                                </div>
+                                            </div>
+                                        {{/items}}
+                                    </div>
+                                {{/groups}}
+                            </div>
+                        {{/showcompleteditems}}
+
+                        <div class="d-flex flex-column flex-sm-row gap-3">
+                            <a href="{{continueurl}}" class="btn btn-primary eos-continue-btn">
+                                {{buttontext}}
+                                <i class="fa fa-arrow-right ms-2" aria-hidden="true"></i>
+                            </a>
+                            <a href="{{courseurl}}" class="btn btn-light border eos-outline-btn">
+                                {{#str}}backtocoursehome, mod_endofsection{{/str}}
+                            </a>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="col-lg-4 eos-side-panel">
+                    <div class="eos-side-content">
+                        {{#hasnextsection}}
+                            <h2 class="h3 fw-bold mb-3 eos-side-title">
+                                {{#nextsectionlocked}}<i class="fa fa-lock me-2" aria-hidden="true"></i>{{/nextsectionlocked}}
+                                {{sidepaneltitle}}
+                            </h2>
+                            <p class="eos-side-copy mb-4">{{#str}}progresssaved, mod_endofsection{{/str}}</p>
+
+                            <div class="eos-next-card eos-next-card--{{#nextsectionlocked}}locked{{/nextsectionlocked}}{{^nextsectionlocked}}open{{/nextsectionlocked}} mb-4">
+                                <div class="eos-next-card__label">{{nextcardlabel}}</div>
+                                <div class="eos-next-card__title">{{nextsectiontitle}}</div>
+                                <p class="eos-next-card__desc mb-0">{{nextcarddesc}}</p>
+                            </div>
+                        {{/hasnextsection}}
+                        {{^hasnextsection}}
+                            <span class="badge rounded-pill eos-side-pill mb-3">{{#str}}coursecomplete, mod_endofsection{{/str}}</span>
+                            <h2 class="h3 fw-bold mb-3 eos-side-title">{{coursename}}</h2>
+                            <p class="eos-side-copy mb-4">{{#str}}coursecompletedescription, mod_endofsection{{/str}}</p>
+                        {{/hasnextsection}}
+
+                        <div class="eos-tip" role="note">
+                            <div class="eos-tip__label">{{#str}}tip, mod_endofsection{{/str}}</div>
+                            <div class="eos-tip__text">{{#str}}progresssaved, mod_endofsection{{/str}}</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+</div>

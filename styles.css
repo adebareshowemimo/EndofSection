@@ -1,0 +1,492 @@
+/* End of Section / Section Flow activity — celebration page styles. */
+/* All classes prefixed `eos-` to avoid theme collisions. */
+
+.eos-sectionflow-shell {
+    padding: 1.5rem 0;
+}
+
+.eos-sectionflow-card {
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.18), 0 6px 12px rgba(15, 23, 42, 0.06);
+    background-image: linear-gradient(180deg, #f8fafc 0%, #ffffff 60%);
+}
+
+/* === Main panel === */
+
+.eos-sectionflow-main {
+    padding: 2.5rem 2.25rem;
+}
+
+.eos-success-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    flex: 0 0 auto;
+    box-shadow: 0 14px 30px -10px rgba(34, 197, 94, 0.55);
+}
+
+.eos-success-badge--incomplete {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.45);
+}
+
+.eos-eyebrow {
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #16a34a;
+    background: #f0fdf4;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+}
+
+.eos-hero-title {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+}
+
+.eos-hero-copy {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #475569;
+}
+
+/* === Section progress bar === */
+
+.eos-progress {
+    height: 10px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.eos-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eos-progress-percent {
+    color: #2563eb;
+}
+
+/* === Completed-activities panel === */
+
+.eos-completed-panel {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.25rem 1.25rem 0.5rem;
+}
+
+.eos-alldone-badge {
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+}
+
+.eos-completed-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.eos-completed-item:last-child {
+    border-bottom: none;
+}
+
+.eos-check-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #22c55e;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex: 0 0 auto;
+    margin-top: 2px;
+}
+
+.eos-completed-item--pending .eos-check-dot {
+    background: #e2e8f0;
+    color: #94a3b8;
+}
+
+.eos-completed-item--optional .eos-check-dot {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.eos-completed-item--locked .eos-check-dot {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.eos-completed-item--optional > div {
+    color: #64748b;
+}
+
+.eos-completed-item--locked > div {
+    color: #475569;
+}
+
+/* Subsection grouping inside the completed panel. */
+.eos-completed-group + .eos-completed-group {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.eos-completed-group--subsection .eos-completed-group__header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #2563eb;
+    margin-bottom: 0.5rem;
+}
+
+.eos-completed-group--subsection .eos-completed-group__header > span {
+    font-weight: 700;
+    color: #1e293b;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.95rem;
+}
+
+.eos-completed-group--subsection .eos-completed-group__header .fa {
+    color: #2563eb;
+}
+
+/* Indent items within a subsection group so the visual hierarchy is clear. */
+.eos-completed-group--subsection .eos-completed-item {
+    padding-left: 0.5rem;
+    border-left: 2px solid #dbeafe;
+    margin-left: 0.25rem;
+}
+
+/* === CTA buttons === */
+
+.eos-continue-btn {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border: none;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.875rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 14px 28px -12px rgba(37, 99, 235, 0.6);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.eos-continue-btn:hover,
+.eos-continue-btn:focus {
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 18px 32px -10px rgba(37, 99, 235, 0.55);
+}
+
+.eos-outline-btn {
+    background: #ffffff;
+    color: #1f2937;
+    font-weight: 700;
+    padding: 0.875rem 1.25rem;
+    border-radius: 12px;
+}
+
+/* Locked Continue button: darker, dimmer, with a subtle "no entry" cursor.
+   The button still receives clicks (so the popup can fire); we just signal
+   visually that something is gating it. */
+.eos-continue-btn--locked {
+    background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+    box-shadow: 0 6px 16px -10px rgba(100, 116, 139, 0.45);
+    cursor: not-allowed;
+    opacity: 0.95;
+}
+
+.eos-continue-btn--locked:hover,
+.eos-continue-btn--locked:focus {
+    transform: none;
+    box-shadow: 0 6px 16px -10px rgba(100, 116, 139, 0.45);
+    background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+}
+
+/* === Side panel === */
+
+.eos-side-panel {
+    background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+}
+
+.eos-side-content {
+    padding: 2.5rem 2rem;
+    height: 100%;
+}
+
+.eos-side-pill {
+    background: rgba(34, 197, 94, 0.16);
+    color: #4ade80;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+}
+
+.eos-side-title {
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.eos-side-copy {
+    color: rgba(226, 232, 240, 0.75);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.eos-next-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+}
+
+.eos-next-card--locked {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+.eos-next-card--locked .eos-next-card__label {
+    color: rgba(252, 211, 77, 0.85);
+}
+
+.eos-next-card__label {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: rgba(226, 232, 240, 0.65);
+    margin-bottom: 0.4rem;
+}
+
+.eos-next-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+}
+
+.eos-next-card__desc {
+    font-size: 0.85rem;
+    color: rgba(226, 232, 240, 0.7);
+}
+
+.eos-tip {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    color: #334155;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.eos-tip__label {
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.15rem;
+    font-size: 0.85rem;
+}
+
+.eos-tip__text {
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+/* === Responsive === */
+
+/* Tablet — up to 991.98px (Bootstrap lg breakpoint).
+   At this point the two-column layout collapses into a stacked card. */
+@media (max-width: 991.98px) {
+    .eos-sectionflow-shell {
+        padding: 1rem 0;
+    }
+    .eos-sectionflow-card {
+        border-radius: 18px;
+    }
+    .eos-sectionflow-main {
+        padding: 1.75rem 1.5rem;
+    }
+    .eos-side-content {
+        padding: 1.75rem 1.5rem;
+    }
+    .eos-hero-title {
+        font-size: 1.625rem;
+    }
+}
+
+/* Small screens — up to 767.98px (Bootstrap md breakpoint). */
+@media (max-width: 767.98px) {
+    .eos-sectionflow-card {
+        border-radius: 14px;
+    }
+    .eos-sectionflow-main,
+    .eos-side-content {
+        padding: 1.5rem 1.25rem;
+    }
+    .eos-success-badge {
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+    }
+    .eos-hero-title {
+        font-size: 1.4rem;
+    }
+    .eos-hero-copy {
+        font-size: 0.95rem;
+    }
+    .eos-completed-panel {
+        padding: 1rem 1rem 0.25rem;
+    }
+    .eos-completed-item {
+        padding: 0.5rem 0;
+    }
+    .eos-continue-btn,
+    .eos-outline-btn {
+        padding: 0.75rem 1.1rem;
+        font-size: 0.95rem;
+    }
+    /* CTAs stretch to full width on small screens for easier tapping. */
+    .eos-sectionflow-main .d-flex.flex-column.flex-sm-row > .btn {
+        width: 100%;
+    }
+}
+
+/* Phones — up to 575.98px (Bootstrap sm breakpoint). */
+@media (max-width: 575.98px) {
+    .eos-sectionflow-shell {
+        padding: 0.5rem 0;
+    }
+    .eos-sectionflow-shell .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    .eos-sectionflow-card {
+        border-radius: 12px;
+    }
+    .eos-sectionflow-main,
+    .eos-side-content {
+        padding: 1.25rem 1rem;
+    }
+    .eos-success-badge {
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+    }
+    .eos-eyebrow {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.5rem;
+    }
+    .eos-hero-title {
+        font-size: 1.25rem;
+    }
+    .eos-hero-copy {
+        font-size: 0.9rem;
+    }
+    .eos-completed-item {
+        gap: 0.5rem;
+    }
+    .eos-check-dot {
+        width: 22px;
+        height: 22px;
+    }
+    .eos-side-title {
+        font-size: 1.25rem;
+    }
+    .eos-side-copy {
+        font-size: 0.875rem;
+    }
+    .eos-next-card {
+        padding: 0.85rem 0.95rem;
+    }
+    .eos-tip {
+        padding: 0.7rem 0.85rem;
+    }
+    /* Reset CTA stretch behaviour: keep buttons full width and stack. */
+    .eos-sectionflow-main .d-flex.flex-column.flex-sm-row {
+        gap: 0.6rem !important;
+    }
+    /* Tighten the hero header — stack the badge + heading. */
+    .eos-sectionflow-main > .d-flex.flex-column.flex-md-row {
+        gap: 0.75rem !important;
+    }
+}
+
+/* Very narrow phones — fold-style devices around 360px wide. */
+@media (max-width: 360px) {
+    .eos-hero-title {
+        font-size: 1.125rem;
+    }
+    .eos-continue-btn,
+    .eos-outline-btn {
+        padding: 0.65rem 0.9rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* === Confetti === */
+
+.eos-confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.eos-confetti__piece {
+    position: absolute;
+    top: -40px;
+    width: 10px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0.9;
+    animation: eos-confetti-fall linear forwards;
+}
+
+@keyframes eos-confetti-fall {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eos-confetti,
+    .eos-progress-bar {
+        transition: none;
+        animation: none;
+    }
+}
