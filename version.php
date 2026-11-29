@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026112901;
+$plugin->version   = 2026112902;
 $plugin->requires  = 2024100700;
 $plugin->component = 'mod_endofsection';
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.4.2';
+$plugin->release   = '0.4.3';

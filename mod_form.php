@@ -109,6 +109,10 @@ class mod_endofsection_mod_form extends moodleform_mod {
         $mform->addHelpButton('showprogress', 'showprogress', 'mod_endofsection');
         $mform->setDefault('showprogress', 1);
 
+        $mform->addElement('advcheckbox', 'shownextsectioninfo', get_string('shownextsectioninfo', 'mod_endofsection'));
+        $mform->addHelpButton('shownextsectioninfo', 'shownextsectioninfo', 'mod_endofsection');
+        $mform->setDefault('shownextsectioninfo', 1);
+
         $mform->addElement('advcheckbox', 'showcompleteditems', get_string('showcompleteditems', 'mod_endofsection'));
         $mform->addHelpButton('showcompleteditems', 'showcompleteditems', 'mod_endofsection');
         $mform->setDefault('showcompleteditems', 1);

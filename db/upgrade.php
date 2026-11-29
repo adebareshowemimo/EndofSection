@@ -89,5 +89,23 @@ function xmldb_endofsection_upgrade(int $oldversion): bool {
         upgrade_mod_savepoint(true, 2026042915, 'endofsection');
     }
 
+    if ($oldversion < 2026112902) {
+        $table = new xmldb_table('endofsection');
+        $field = new xmldb_field(
+            'shownextsectioninfo',
+            XMLDB_TYPE_INTEGER,
+            '1',
+            null,
+            XMLDB_NOTNULL,
+            null,
+            '1',
+            'showprogress'
+        );
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_mod_savepoint(true, 2026112902, 'endofsection');
+    }
+
     return true;
 }

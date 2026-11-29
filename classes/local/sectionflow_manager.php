@@ -847,6 +847,7 @@ class sectionflow_manager {
 
             // Display flags.
             'showprogress' => (bool)$this->instance->showprogress,
+            'shownextsectioninfo' => (bool)($this->instance->shownextsectioninfo ?? 1),
             'showcompleteditems' => (bool)$this->instance->showcompleteditems && $totalitems > 0,
             'sectioncomplete' => $sectioncomplete,
             'badgestyle' => $badgestyle,

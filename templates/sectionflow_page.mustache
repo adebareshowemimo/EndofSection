@@ -36,6 +36,7 @@
         "totalactivities": 20,
         "showprogress": true,
         "showcompleteditems": true,
+        "shownextsectioninfo": true,
         "showcelebratory": true,
         "hasnextsection": true,
         "iscoursefinished": false,
@@ -50,7 +51,7 @@
     <div class="container">
         <div class="eos-sectionflow-card">
             <div class="row g-0">
-                <div class="col-lg-8">
+                <div class="{{#shownextsectioninfo}}col-lg-8{{/shownextsectioninfo}}{{^shownextsectioninfo}}col-12{{/shownextsectioninfo}}">
                     <section class="eos-sectionflow-main">
                         <div class="d-flex flex-column flex-md-row align-items-start gap-4 mb-4">
                             <div class="eos-success-badge {{^sectioncomplete}}eos-success-badge--incomplete{{/sectioncomplete}}" style="{{badgestyle}}" aria-hidden="true">
@@ -131,6 +132,7 @@
                     </section>
                 </div>
 
+                {{#shownextsectioninfo}}
                 <aside class="col-lg-4 eos-side-panel">
                     <div class="eos-side-content">
                         {{#hasnextsection}}
@@ -158,6 +160,7 @@
                         </div>
                     </div>
                 </aside>
+                {{/shownextsectioninfo}}
             </div>
         </div>
     </div>

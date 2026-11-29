@@ -1,3 +1,8 @@
+# 0.4.3
+
+- Add a setting to show or hide the next section information panel.
+- Moodle build: `2026112902`.
+
 # 0.4.2
 
 - Use the active theme’s primary color for section progress and the Continue button.

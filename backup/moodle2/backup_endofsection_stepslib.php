@@ -42,6 +42,7 @@ class backup_endofsection_activity_structure_step extends backup_activity_struct
             'customtitle', 'custommessage', 'custommessageformat',
             'buttontext', 'autodetectnext', 'showprogress',
             'showcompleteditems', 'showconfetti', 'requiresectioncomplete',
+            'shownextsectioninfo',
             'timecreated', 'timemodified',
         ]);
 
