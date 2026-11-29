@@ -4,7 +4,7 @@ Section Flow — a Moodle activity module that marks the end of a section and co
 
 - **Component:** `mod_endofsection`
 - **Maturity:** Alpha
-- **Release:** 0.4.1 (Moodle build `2026112900`)
+- **Release:** 0.4.2 (Moodle build `2026112901`)
 - **Requires:** Moodle 4.5 (2024100700) or later
 - **License:** GNU GPL v3 or later
 

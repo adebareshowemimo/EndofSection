@@ -1,3 +1,8 @@
+# 0.4.2
+
+- Use the active theme’s primary color for section progress and the Continue button.
+- Moodle build: `2026112901`.
+
 # 0.4.1
 
 - Play confetti once when a learner newly completes an eligible chapter or section, or when Moodle records course completion.

@@ -2,6 +2,7 @@
 /* All classes prefixed `eos-` to avoid theme collisions. */
 
 .eos-sectionflow-shell {
+    --eos-primary: var(--mui-color-primary, var(--bs-primary, var(--primary, currentColor)));
     padding: 1.5rem 0;
 }
 
@@ -75,12 +76,18 @@
 .eos-progress-bar {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
     transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.eos-progress-percent {
-    color: #2563eb;
+/* Modern UI can change its primary palette independently of Bootstrap's compiled utilities. */
+.mui-enabled .eos-progress-bar.bg-primary {
+    /* stylelint-disable-next-line declaration-no-important -- Override the Bootstrap utility's important color. */
+    background-color: var(--eos-primary) !important;
+}
+
+.mui-enabled .eos-progress-percent.text-primary {
+    /* stylelint-disable-next-line declaration-no-important -- Override the Bootstrap utility's important color. */
+    color: var(--eos-primary) !important;
 }
 
 /* === Completed-activities panel === */
@@ -190,21 +197,15 @@
 /* === CTA buttons === */
 
 .eos-continue-btn {
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-    border: none;
-    color: #ffffff;
     font-weight: 700;
     padding: 0.875rem 1.5rem;
     border-radius: 12px;
-    box-shadow: 0 14px 28px -12px rgba(37, 99, 235, 0.6);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.15s ease;
 }
 
 .eos-continue-btn:hover,
 .eos-continue-btn:focus {
-    color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 18px 32px -10px rgba(37, 99, 235, 0.55);
 }
 
 .eos-outline-btn {
@@ -219,6 +220,7 @@
    The button still receives clicks (so the popup can fire); we just signal
    visually that something is gating it. */
 .eos-continue-btn--locked {
+    color: var(--bs-white, #fff);
     background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
     box-shadow: 0 6px 16px -10px rgba(100, 116, 139, 0.45);
     cursor: not-allowed;
@@ -227,6 +229,7 @@
 
 .eos-continue-btn--locked:hover,
 .eos-continue-btn--locked:focus {
+    color: var(--bs-white, #fff);
     transform: none;
     box-shadow: 0 6px 16px -10px rgba(100, 116, 139, 0.45);
     background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
