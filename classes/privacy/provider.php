@@ -32,6 +32,7 @@ use core_privacy\local\request\helper;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use mod_endofsection\local\celebrations;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -41,6 +42,7 @@ defined('MOODLE_INTERNAL') || die();
 class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\plugin\provider,
+    \core_privacy\local\request\user_preference_provider,
     \core_privacy\local\request\core_userlist_provider {
 
     /**
@@ -50,6 +52,7 @@ class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
+        $collection->add_user_preference(celebrations::PREFERENCE, 'privacy:metadata:celebrations');
         $collection->add_database_table('endofsection_attempts', [
             'userid' => 'privacy:metadata:endofsection_attempts:userid',
             'sectionflowid' => 'privacy:metadata:endofsection_attempts:sectionflowid',
@@ -60,6 +63,23 @@ class provider implements
             'lastviewed' => 'privacy:metadata:endofsection_attempts:lastviewed',
         ], 'privacy:metadata:endofsection_attempts');
         return $collection;
+    }
+
+    /**
+     * Export the learner's recorded Section Flow celebrations.
+     *
+     * @param int $userid Learner ID
+     */
+    public static function export_user_preferences(int $userid): void {
+        $value = get_user_preferences(celebrations::PREFERENCE, null, $userid);
+        if ($value !== null) {
+            writer::export_user_preference(
+                'mod_endofsection',
+                celebrations::PREFERENCE,
+                $value,
+                get_string('privacy:metadata:celebrations', 'mod_endofsection')
+            );
+        }
     }
 
     /**

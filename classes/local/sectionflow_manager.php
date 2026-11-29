@@ -848,7 +848,6 @@ class sectionflow_manager {
             // Display flags.
             'showprogress' => (bool)$this->instance->showprogress,
             'showcompleteditems' => (bool)$this->instance->showcompleteditems && $totalitems > 0,
-            'showconfetti' => (bool)$this->instance->showconfetti && $sectioncomplete,
             'sectioncomplete' => $sectioncomplete,
             'badgestyle' => $badgestyle,
 
@@ -981,15 +980,20 @@ class sectionflow_manager {
      * complete. Subsection wrappers and the Section Flow itself are skipped.
      *
      * @param int $sectionnum
+     * @param int|null $changedcmid If specified, the completed activity must be counted in the section
      * @return bool
      */
-    protected function is_section_fully_complete(int $sectionnum): bool {
+    public function is_section_fully_complete(int $sectionnum, ?int $changedcmid = null): bool {
         $section = $this->modinfo->get_section_info($sectionnum);
         if (!$section) {
             return false;
         }
         $hastracked = false;
-        foreach ($this->collect_section_cms_recursive($section) as $cm) {
+        $activities = $this->collect_section_cms_recursive($section);
+        if ($changedcmid !== null && empty($activities[$changedcmid]->completion)) {
+            return false;
+        }
+        foreach ($activities as $cm) {
             if ($cm->completion == COMPLETION_TRACKING_NONE) {
                 continue;
             }

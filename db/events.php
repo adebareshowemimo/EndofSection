@@ -24,4 +24,15 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$observers = [];
+$observers = [
+    [
+        'eventname' => \core\event\course_module_completion_updated::class,
+        'callback' => \mod_endofsection\local\celebrations::class . '::activity_completed',
+        'internal' => false,
+    ],
+    [
+        'eventname' => \core\event\course_completed::class,
+        'callback' => \mod_endofsection\local\celebrations::class . '::course_completed',
+        'internal' => false,
+    ],
+];

@@ -195,7 +195,6 @@ function endofsection_cm_info_view(cm_info $cm) {
     static $jsinjected = false;
     if (!$jsinjected) {
         $PAGE->requires->js_call_amd('mod_endofsection/sectionflow', 'init', [[
-            'showconfetti' => !empty($data['showconfetti']),
             'lockcontinue' => !empty($data['lockcontinue']),
             'incompleterequired' => $data['incompleterequired'] ?? [],
         ]]);

@@ -61,7 +61,6 @@ $pagedata = $manager->get_page_data();
 $manager->record_view($pagedata);
 
 $PAGE->requires->js_call_amd('mod_endofsection/sectionflow', 'init', [[
-    'showconfetti' => !empty($pagedata['showconfetti']),
     'lockcontinue' => !empty($pagedata['lockcontinue']),
     'incompleterequired' => $pagedata['incompleterequired'] ?? [],
 ]]);

@@ -47,7 +47,10 @@ const animateProgressBar = () => {
     });
 };
 
-const burstConfetti = () => {
+/**
+ * Celebrate a newly completed milestone.
+ */
+export const celebrate = () => {
     if (prefersReducedMotion()) {
         return;
     }
@@ -121,9 +124,6 @@ const attachLockedContinueHandler = (incomplete) => {
 
 export const init = (config = {}) => {
     animateProgressBar();
-    if (config.showconfetti) {
-        burstConfetti();
-    }
     if (config.lockcontinue && Array.isArray(config.incompleterequired) && config.incompleterequired.length > 0) {
         attachLockedContinueHandler(config.incompleterequired);
     }
