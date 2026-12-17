@@ -1,0 +1,56 @@
+name: Moodle Plugin CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:14
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: mbstring, pgsql, zip, gd, soap, intl, sodium, exif
+          ini-values: max_input_vars=5000
+          coverage: none
+      - name: Install Moodle Plugin CI
+        run: |
+          composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci 4.5.10
+          echo "$GITHUB_WORKSPACE/ci/bin" >> "$GITHUB_PATH"
+          sudo locale-gen en_AU.UTF-8
+      - name: Lint PHP and check upgrade savepoints
+        run: |
+          moodle-plugin-ci phplint plugin
+          moodle-plugin-ci savepoints plugin
+      - name: Install Moodle 4.5
+        env:
+          DB: pgsql
+          MOODLE_BRANCH: MOODLE_405_STABLE
+        run: >-
+          moodle-plugin-ci install --plugin "$GITHUB_WORKSPACE/plugin" --moodle "$GITHUB_WORKSPACE/moodle"
+          --data "$GITHUB_WORKSPACE/moodledata" --db-host=127.0.0.1 --no-init
+      - name: Run PHPUnit
+        working-directory: moodle
+        run: |
+          php admin/tool/phpunit/cli/init.php
+          vendor/bin/phpunit --testsuite mod_endofsection_testsuite --fail-on-warning

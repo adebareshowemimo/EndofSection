@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * One-time completion celebrations for Section Flow.
+ * Completion celebrations for Section Flow.
  *
  * @package    mod_endofsection
  * @copyright  2026 Adebare Showemimo
@@ -28,9 +28,10 @@ use core\event\course_completed;
 use core\event\course_module_completion_updated;
 use core\hook\output\before_footer_html_generation;
 use core\lock\lock_config;
+use moodle_url;
 
 /**
- * Queue completion celebrations and display them only once per milestone.
+ * Queue milestone celebrations and celebrate completed courses on the homepage.
  */
 final class celebrations {
     /** @var string Moodle user preference for pending and displayed celebrations. */
@@ -115,7 +116,7 @@ final class celebrations {
     }
 
     /**
-     * Play one animation for any pending milestones on a learner's course page.
+     * Play one animation for pending milestones or a completed course homepage.
      *
      * @param before_footer_html_generation $hook Output hook
      */
@@ -131,9 +132,32 @@ final class celebrations {
 
         $courseid = (int) $PAGE->course->id;
         $saved = json_decode(get_user_preferences(self::PREFERENCE, '{}'), true);
-        if (in_array(true, $saved[$courseid] ?? [], true) && self::update((int) $USER->id, $courseid)) {
+        $pending = in_array(true, $saved[$courseid] ?? [], true) && self::update((int) $USER->id, $courseid);
+        if ($pending || self::is_completed_course_homepage()) {
             $PAGE->requires->js_call_amd('mod_endofsection/sectionflow', 'celebrate');
         }
+    }
+
+    /**
+     * Check whether the learner is on the homepage of a completed course with confetti enabled.
+     *
+     * @return bool Whether to celebrate course completion on this visit
+     */
+    private static function is_completed_course_homepage(): bool {
+        global $CFG, $DB, $PAGE, $USER;
+
+        if (
+            $PAGE->context->contextlevel !== CONTEXT_COURSE ||
+            !$PAGE->url->compare(new moodle_url('/course/view.php'), URL_MATCH_BASE) ||
+            $PAGE->url->get_param('section') !== null ||
+            !$DB->record_exists('endofsection', ['course' => $PAGE->course->id, 'showconfetti' => 1])
+        ) {
+            return false;
+        }
+
+        require_once($CFG->libdir . '/completionlib.php');
+        $completion = new \completion_info($PAGE->course);
+        return $completion->is_enabled() && $completion->is_course_complete($USER->id);
     }
 
     /**

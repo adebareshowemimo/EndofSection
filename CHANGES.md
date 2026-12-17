@@ -1,3 +1,9 @@
+# 0.4.4
+
+- Show confetti each time a learner visits the homepage of a completed course when Show celebration animation is enabled. This also applies to learners who completed the course before this release.
+- Respect reduced motion and keep section and chapter celebrations one-time.
+- Moodle build `2026121600`.
+
 # 0.4.3
 
 - Add a setting to show or hide the next section information panel.
