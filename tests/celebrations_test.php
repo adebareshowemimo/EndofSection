@@ -17,6 +17,7 @@
 namespace mod_endofsection;
 
 use advanced_testcase;
+use completion_completion;
 use context_course;
 use core\hook\output\before_footer_html_generation;
 use mod_endofsection\local\celebrations;
@@ -35,9 +36,10 @@ final class celebrations_test extends advanced_testcase {
      * Verify repeat visits, page scope, and the activity's confetti setting.
      */
     public function test_completed_course_homepage_celebrates_on_each_visit(): void {
-        global $DB, $PAGE;
+        global $CFG, $DB, $PAGE;
 
         $this->resetAfterTest();
+        require_once($CFG->libdir . '/completionlib.php');
         set_config('enablecompletion', 1);
         $course = $this->getDataGenerator()->create_course(['enablecompletion' => 1]);
         $learner = $this->getDataGenerator()->create_and_enrol($course, 'student');
@@ -60,12 +62,17 @@ final class celebrations_test extends advanced_testcase {
             ];
             $this->assert_celebration_scheduled($hook, false);
 
-            // Simulate an existing completion without a pending celebration preference.
-            $DB->insert_record('course_completions', [
+            // Use Moodle's API so the newly completed state replaces the cached incomplete state.
+            $testpage = $PAGE;
+            $PAGE = $originalpage;
+            $completion = new completion_completion([
                 'course' => $course->id,
                 'userid' => $learner->id,
-                'timecompleted' => time(),
             ]);
+            $completion->mark_complete();
+            unset_user_preference(celebrations::PREFERENCE);
+            $PAGE = $testpage;
+
             $this->assert_celebration_scheduled($hook, true);
             $this->assert_celebration_scheduled($hook, true);
             $this->assertSame('{}', get_user_preferences(celebrations::PREFERENCE, '{}'));
